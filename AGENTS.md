@@ -13,7 +13,7 @@ All builds are manual in the Delphi 7 IDE:
 1. Compile `SpeedHack/SpeedHack.dpr` first (produces `SpeedHack.dll`)
 2. Compile `PTP.dpr` (produces the trainer executable)
 
-`UPTP.pas` embeds the committed `Resources/SpeedHack.res`, not the freshly built DLL: a change to `SpeedHack.dpr` reaches the trainer only after that resource is rebuilt from the new DLL.
+`UPTP.pas` embeds the committed `Resources/SpeedHack.res`, not the freshly built DLL: a change to `SpeedHack.dpr` reaches the trainer only after that resource is rebuilt from the new DLL. The trainer skips extraction when a `SpeedHack.dll` already exists in its current directory and injects that file instead.
 
 Run `Clear.bat` (root) and `SpeedHack/Clear.bat` to remove IDE and compiler intermediates (`.dcu`, `.~??`, `.cfg`, `.dof`, …); neither deletes the built `.exe` or `.dll`.
 

@@ -96,10 +96,10 @@ pinball-trainer-plus/
 
 The entire trainer is implemented as a single VCL form class `TFrmPTPPrincipal`. Key responsibilities:
 
-- **Process detection** — `GetProcessIDbyName()` uses `CreateToolHelp32SnapShot` to find a running `pinball.exe` and also locates its window by class name `1c7c22a0-9576-11ce-bf80-444553540000`. A polling timer (`TmrAtualiza`) enables/disables all UI controls based on detection status.
+- **Process detection** — A polling timer (`TmrAtualiza`) looks for the game window by class name `1c7c22a0-9576-11ce-bf80-444553540000` (`FindWindow`) and enables/disables all UI controls accordingly; `GetProcessIDbyName()` walks a `CreateToolHelp32SnapShot` snapshot to get the PID of `pinball.exe`, which the timer then opens with `OpenProcess`.
 - **Memory read/write** — `WriteMemoryBytes()` wraps the read-base / add-offset / `WriteProcessMemory` sequence; there is no `ReadMemoryBytes` helper — reads for display are done inline with `ReadProcessMemory` in `TmrAtualizaTimer`. Pointer chains are followed by reading a base address and adding a fixed offset (e.g. score: base `$01025040` + offset `$52`).
 - **Freeze timers** — `TmrFreezePontos` and `TmrFreezeBolas` continuously rewrite the desired score/ball-count values to prevent the game from changing them.
-- **DLL injection** — `InjectDll()` extracts `SpeedHack.dll` from embedded resources via `CreateResource()`, allocates memory in the target process with `VirtualAllocEx`, writes the DLL path with `WriteProcessMemory`, and creates a remote thread that calls `LoadLibraryA`.
+- **DLL injection** — `sBtbtnSetarClick` extracts `SpeedHack.dll` from the embedded resource into the current directory with `CreateResource()` (skipped when that file already exists, so an existing DLL there is injected instead), then calls `InjectDll()`, which allocates memory in the target process with `VirtualAllocEx`, writes the DLL path with `WriteProcessMemory`, and creates a remote thread that calls `LoadLibraryA`.
 - **Trainer–DLL communication** — After injection, the DLL finds the trainer's window (`TFrmPTPPrincipal`) and reads three variables from hard-coded absolute addresses in the trainer's own process memory: `SpeedHackSpeed` (acceleration multiplier), `SpeedHackSleep` (thread sleep interval), `SpeedHackActiv` (active flag). Renaming the form class, or any change that moves those globals in the compiled trainer, breaks the speed hack.
 
 ### Speed Hack DLL (`SpeedHack.dpr`)
@@ -117,8 +117,8 @@ The DLL patches three Windows timing functions in-process:
 |---|---|---|
 | Score (pointer chain) | `$01025040` | `$52` |
 | Ball count (pointer chain) | `$01025040` | `$146` |
-| Flipper force — primary (4 addresses) | `$010236E4`–`$010236FC` | — |
-| Flipper force — secondary (3 addresses) | `$01023758`–`$01023768` | — |
+| Flipper force — primary (4 pointer chains) | `$010236E4`, `$010236EC`, `$010236F4`, `$010236FC` | `$4E` each |
+| Flipper force — secondary (3 pointer chains) | `$01023758`, `$01023760`, `$01023768` | `$4E` each |
 | Cheat flag | `$01024FF8` | — |
 | Death counter flag | `$01025044` | — |
 
@@ -131,8 +131,6 @@ All builds are performed manually inside the Delphi 7 IDE. There are no command-
 | Build SpeedHack DLL | Open `SpeedHack/SpeedHack.dpr` → **Project › Compile** |
 | Build trainer EXE | Open `PTP.dpr` → **Project › Compile** |
 | Clean build intermediates | Run `Clear.bat` in the root and `SpeedHack/Clear.bat` in `SpeedHack/` |
-
-Typical build time: **< 30 seconds** for each project on a Windows machine.
 
 ## Testing
 
