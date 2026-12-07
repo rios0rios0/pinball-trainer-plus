@@ -46,9 +46,9 @@ guide disagree, the guide wins and this file should be corrected in the same pul
    `git symbolic-ref refs/remotes/origin/HEAD` (strip `refs/remotes/origin/`; fall back to `main`),
    then read the diff with `git diff <default>...HEAD` and the file list with
    `git diff <default>...HEAD --name-only`.
-2. **Read whole files, not just hunks.** A hunk cannot show a layering violation, a missing
-   test, or a duplicated helper. Open every changed file in full, plus the files it imports
-   from the layer below.
+2. **Read whole files, not just hunks.** A hunk cannot show a duplicated helper or a broken
+   cross-file invariant (the trainer–DLL addresses, the embedded `Resources/*.res`). Open every
+   changed file in full, plus the units and resources it references.
 3. **Check the change set as a unit** — not only the code. A change that alters behaviour,
    configuration, or architecture is incomplete without its changelog entry and its
    documentation update, and that omission is a finding in its own right.
@@ -67,7 +67,7 @@ them before the generic ones.
 - **Process handles and memory access must be scoped and released.** `UPTP.pas` opens the target process for read/write; an unreleased handle or a write performed without confirming the process identity can corrupt an unrelated process's memory.
 - **Addresses are version-specific.** Hard-coded offsets belong to one build of the game; a changed constant needs the build it was verified against recorded in the changelog, or the trainer silently writes into the wrong place.
 - **Freeze timers write repeatedly.** Check that a timer is stopped when the target exits — writing to a dead or recycled PID is how a trainer corrupts something else.
-- **`Resources/SpeedHack.res` and `Installer.res` are embedded binaries.** They cannot be reviewed; a replacement needs its provenance stated. Extracting a DLL to disk before injection is security-relevant — check the path and whether it can be pre-empted.
+- **`Resources/SpeedHack.res` and `Installer.res` are embedded binaries.** They cannot be reviewed; a replacement needs its provenance stated. Extracting a DLL to disk before injection is security-relevant — `sBtbtnSetarClick` writes it to the current directory and skips extraction when a `SpeedHack.dll` is already there, injecting that file instead; check any change to that path or check.
 - **`USpeedHack.pas` is the unused inline-assembly variant**, referenced by neither project. Do not report it as dead code to delete — it is kept as part of the record — but do reject a change that starts using it without saying so.
 - **The Delphi conventions are the standard here**: `T`-prefixed types, component-prefixed names, auto-generated event-handler names, Portuguese UI strings.
 - **`Clear.bat` defines build output**; none of it belongs in a commit.
@@ -187,8 +187,8 @@ A review that raises noise gets ignored. Do not report these:
 
 | Severity       | Use for                                                                                                                            |
 |----------------|------------------------------------------------------------------------------------------------------------------------------------|
-| **Critical**   | Broken dependency direction, a leaked secret, an injection or authentication flaw, a missing changelog entry, a banned mock library, a load-bearing invariant broken, a test deleted rather than fixed. |
-| **Warning**    | Naming that departs from the guide, an unexplained magic value, a stale README or instructions file, a `switch` that should be a map. |
+| **Critical**   | A leaked secret, an injection or authentication flaw, a missing changelog entry, a load-bearing invariant broken.                   |
+| **Warning**    | Naming that departs from the guide, an unexplained magic value, a stale README or instructions file.                               |
 | **Suggestion** | Readability, consistency with neighbouring modules, and performance ideas that no rule mandates.                                     |
 
 Rank findings most severe first, and state plainly when nothing blocks the merge — an empty

@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'refreshed `.github/copilot-instructions.md`, `.github/skills/code-review/SKILL.md`, and `AGENTS.md` to correct the flipper pointer-chain offsets, where `SpeedHack.dll` is extracted and which function finds the game window, to note that an existing `SpeedHack.dll` in the working directory is injected instead of the embedded one, and to drop review criteria about layers, tests, and mock libraries that do not apply to this Delphi project'
+time: '2026-12-07T09:14:48.033761441Z'
