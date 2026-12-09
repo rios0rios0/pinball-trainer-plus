@@ -22,6 +22,13 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [1.4.3] - 2026-12-09
+
+### Changed
+
+- refreshed `.github/copilot-instructions.md`, `.github/skills/code-review/SKILL.md`, and `AGENTS.md` to correct the flipper pointer-chain offsets, where `SpeedHack.dll` is extracted and which function finds the game window, to note that an existing `SpeedHack.dll` in the working directory is injected instead of the embedded one, and to drop review criteria about layers, tests, and mock libraries that do not apply to this Delphi project
+- updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
 ## [1.4.2] - 2026-11-04
 
 ### Changed
