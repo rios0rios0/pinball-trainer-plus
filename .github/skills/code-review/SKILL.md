@@ -74,10 +74,12 @@ them before the generic ones.
 
 ### Commands a reviewer should be able to quote
 
-```bash
-# open PTP.dpr in Borland Delphi 7 and compile (Ctrl+F9)
-# the SpeedHack DLL builds separately from SpeedHack/SpeedHack.dpr
+```bat
+:: 1. open SpeedHack\SpeedHack.dpr in Borland Delphi 7 and compile (Ctrl+F9)
+:: 2. rebuild Resources\SpeedHack.res from the new DLL (the trainer embeds the committed .res)
+:: 3. open PTP.dpr and compile (Ctrl+F9)
 Clear.bat
+SpeedHack\Clear.bat
 ```
 
 ### YAML

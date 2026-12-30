@@ -85,7 +85,7 @@ The trainer and injected DLL communicate through shared memory addresses. The DL
 
 ### Prerequisites
 
-- Borland Delphi 7 (or compatible IDE such as Embarcadero RAD Studio)
+- Borland Delphi 7 (later compilers break the speed hack's fixed addresses and the ANSI-string DLL injection)
 - AlphaControls component suite installed in the IDE
 - Windows XP/7 with 3D Pinball for Windows - Space Cadet installed
 

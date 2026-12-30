@@ -10,7 +10,7 @@ Use these notes for orientation; where they and the source files disagree, the s
 
 ### Prerequisites
 
-- **Borland Delphi 7** (or compatible IDE such as Embarcadero RAD Studio) with the **AlphaControls** component suite installed
+- **Borland Delphi 7** with the **AlphaControls** component suite installed. Later compilers are not drop-in: the DLL reads the trainer's globals at fixed addresses from the Delphi 7 build, and `InjectDll` writes `string` as one byte per character for `LoadLibraryA`
 - **Windows XP/7** (32-bit environment — the trainer targets a 32-bit address space)
 - **3D Pinball for Windows - Space Cadet** installed (the bundled installer can be extracted by the trainer itself)
 
@@ -34,6 +34,7 @@ pinball-trainer-plus/
 ├── .changes/
 │   └── unreleased/                # chlog fragments; CHANGELOG.md is generated from them
 ├── .github/
+│   ├── CODEOWNERS                 # Code owners (every path requires @rios0rios0)
 │   ├── copilot-instructions.md    # This file
 │   ├── skills/
 │   │   └── code-review/
@@ -166,7 +167,7 @@ Because this project is discontinued, changes should be limited to documentation
    ```
 2. Open the relevant `.pas` or `.dfm` file in Delphi 7 and make changes.
 3. Build and test manually (see above).
-4. Commit with a conventional commit message, e.g. `chore: update memory address for score`.
+4. Commit as `type(scope): message` in simple past tense, e.g. `fix(score): updated the score memory address`.
 5. Open a pull request against `main`.
 
 ## Common Tasks
