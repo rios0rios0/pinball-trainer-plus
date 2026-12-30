@@ -27,7 +27,7 @@ The DLL finds the trainer by its window class `TFrmPTPPrincipal` and reads `Spee
 
 - The original identifiers, comments, and UI strings mix Portuguese (pt-BR) and English; leave them as they are. Write new documentation in English.
 - `UPTP.pas` is Windows-1252, not UTF-8; edit it in a way that keeps that encoding.
-- Conventional commits (e.g. `chore:`, `fix:`)
+- Commit subjects are `type(scope): message` in simple past tense (e.g. `chore(bump): bumped version to 1.5.0`).
 
 ## Prerequisites
 
